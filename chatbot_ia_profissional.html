@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>IA no Teleserviço</title>
+
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial;
+      background: linear-gradient(135deg, #020617, #0f172a);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    .chatbox {
+      width: 360px;
+      height: 520px;
+      background: #020617;
+      border-radius: 15px;
+      box-shadow: 0 0 25px #3b82f6;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+
+    .header {
+      background: #020617;
+      padding: 15px;
+      text-align: center;
+      color: #3b82f6;
+      font-weight: bold;
+      border-bottom: 1px solid #3b82f6;
+    }
+
+    .messages {
+      flex: 1;
+      padding: 10px;
+      overflow-y: auto;
+    }
+
+    .bot {
+      background: #3b82f6;
+      color: white;
+      padding: 8px;
+      border-radius: 10px;
+      margin: 5px 0;
+      max-width: 80%;
+      box-shadow: 0 0 10px #3b82f6;
+    }
+
+    .user {
+      text-align: right;
+      color: #94a3b8;
+      margin: 5px 0;
+    }
+
+    .typing {
+      font-style: italic;
+      opacity: 0.7;
+    }
+
+    .buttons {
+      padding: 10px;
+      border-top: 1px solid #3b82f6;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+    }
+
+    button {
+      margin: 4px;
+      padding: 8px;
+      border: none;
+      border-radius: 8px;
+      background: #1e3a8a;
+      color: white;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    button:hover {
+      background: #3b82f6;
+      box-shadow: 0 0 10px #3b82f6;
+      transform: scale(1.05);
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="chatbox">
+
+  <div class="header">
+    🤖 Central IA 24h
+  </div>
+
+  <div class="messages" id="chat">
+    <div class="bot">
+      Olá! Sou uma IA 🤖<br>
+      Escolha uma opção:
+    </div>
+  </div>
+
+  <div class="buttons">
+    <button onclick="responder('ia')">IA</button>
+    <button onclick="responder('vantagens')">Vantagens</button>
+    <button onclick="responder('atendimento')">Atendimento</button>
+    <button onclick="quiz()">Quiz</button>
+  </div>
+
+</div>
+
+<script>
+let pontos = 0;
+
+function escreverBot(texto) {
+  let chat = document.getElementById("chat");
+
+  let typing = document.createElement("div");
+  typing.className = "bot typing";
+  typing.innerText = "digitando...";
+  chat.appendChild(typing);
+
+  setTimeout(() => {
+    typing.remove();
+
+    let msg = document.createElement("div");
+    msg.className = "bot";
+    msg.innerHTML = texto;
+    chat.appendChild(msg);
+
+    chat.scrollTop = chat.scrollHeight;
+  }, 800);
+}
+
+function responder(opcao) {
+  let chat = document.getElementById("chat");
+
+  if(opcao === "ia"){
+    chat.innerHTML += "<div class='user'>O que é IA?</div>";
+    escreverBot("IA permite que máquinas aprendam e tomem decisões.");
+  }
+
+  if(opcao === "vantagens"){
+    chat.innerHTML += "<div class='user'>Vantagens</div>";
+    escreverBot("✔ 24h<br>✔ Rápido<br>✔ Redução de custos");
+  }
+
+  if(opcao === "atendimento"){
+    chat.innerHTML += "<div class='user'>Atendimento</div>";
+    escreverBot("A IA automatiza o atendimento e melhora a experiência do cliente.");
+  }
+}
+
+function quiz() {
+  let chat = document.getElementById("chat");
+
+  chat.innerHTML += "<div class='user'>Quiz</div>";
+
+  escreverBot(`
+    😏 O que significa IA?<br><br>
+    <button onclick="respostaQuiz(true)">A) Inteligência Artificial</button><br>
+    <button onclick="respostaQuiz(false)">B) Internet Automática</button><br>
+    <button onclick="respostaQuiz(false)">C) Informação Analógica</button><br>
+    <button onclick="respostaQuiz(false)">D) Inteligência Avançada</button>
+  `);
+}
+
+function respostaQuiz(acertou) {
+  if(acertou){
+    pontos++;
+    escreverBot("👏 Acertou! Pontos: " + pontos);
+  } else {
+    escreverBot("😅 Errou! A resposta certa é Inteligência Artificial.");
+  }
+}
+</script>
+
+</body>
+</html>
